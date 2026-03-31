@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Scraper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <h1>🌐 Sairam's Web Scraper</h1>
+        <form method="POST">
+            <input type="text" name="url" placeholder="🔗 Website URL (e.g., https://example.com)" required>
+            <input type="text" name="tag" placeholder="🏷️ HTML Tag (e.g., div, p)" required>
+            <input type="text" name="class_name" placeholder="🎯 Class Name (optional)">
+            <input type="submit" value="🚀 Scrape and Save to CSV">
+        </form>
+
+        {% if message %}
+            <div class="{{ 'message-error' if message_type == 'error' else 'message' }}">{{ message }}</div>
+        {% endif %}
+
+        {% if show_download %}
+            <a href="/download" class="download-link">⬇️ Download CSV File</a>
+        {% endif %}
+    </div>
+
+    <div class="footer lobster-font">Sairam Nalla's Projects</div>
+</body>
+</html>
